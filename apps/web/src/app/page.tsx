@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import publiaLogo from "../../assets/LOGO.png";
 
 const descriptionForDevCenter =
@@ -65,9 +66,9 @@ export default function Home() {
             <a href="#devcenter">Sobre o app</a>
           </nav>
 
-          <a className="header-link" href="#devcenter">
-            Conheça o projeto <span aria-hidden="true">↗</span>
-          </a>
+          <Link className="header-link" href="/login">
+            Entrar <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </header>
 

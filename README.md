@@ -13,6 +13,8 @@ npm.cmd run dev
 
 Abra `http://localhost:3000`. Para validar a versão de produção, rode `npm.cmd run lint`, `npm.cmd run typecheck` e `npm.cmd run build` dentro de `apps\web`.
 
+A rota `/login` já tem a interface de acesso, mas a autenticação ainda não foi conectada; o formulário fica desativado para não sugerir que o login está disponível.
+
 ### Descrição para o DevCenter
 
 > Publia é uma aplicação independente em desenvolvimento para ajudar pequenos vendedores a preparar anúncios no Mercado Livre. Organiza fotos e dados do produto, sinaliza informações que precisam de confirmação e sugere textos com IA. O vendedor revisa as informações e aprova cada publicação. O projeto também prevê uma estimativa de margem baseada nos dados informados pelo usuário.
