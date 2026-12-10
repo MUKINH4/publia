@@ -1,3 +1,6 @@
+import Image from "next/image";
+import publiaLogo from "../../assets/LOGO.png";
+
 const descriptionForDevCenter =
   "Publia é uma aplicação independente em desenvolvimento para ajudar pequenos vendedores a preparar anúncios no Mercado Livre. Organiza fotos e dados do produto, sinaliza informações que precisam de confirmação e sugere textos com IA. O vendedor revisa as informações e aprova cada publicação. O projeto também prevê uma estimativa de margem baseada nos dados informados pelo usuário.";
 
@@ -53,10 +56,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-content">
           <a className="brand" href="#inicio" aria-label="Publia, início">
-            <span className="brand-mark" aria-hidden="true">
-              p
-            </span>
-            <span>publia</span>
+            <Image className="brand-logo" src={publiaLogo} alt="" priority />
           </a>
 
           <nav className="main-nav" aria-label="Navegação principal">
@@ -262,10 +262,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="container footer-content">
           <a className="brand footer-brand" href="#inicio" aria-label="Publia, início">
-            <span className="brand-mark" aria-hidden="true">
-              p
-            </span>
-            <span>publia</span>
+            <Image className="brand-logo" src={publiaLogo} alt="" />
           </a>
           <p>Mais clareza para criar. Mais controle para publicar.</p>
           <span className="footer-status">Projeto em desenvolvimento · 2026</span>
