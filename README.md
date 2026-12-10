@@ -44,7 +44,8 @@ O endereço do site no DevCenter precisa ser uma URL pública depois que a landi
    ```
 
 5. Abra `http://localhost:3000/auth/login` e autorize o usuário de teste.
-6. Consulte `http://localhost:3000/api/me` e, após escolher uma categoria, `http://localhost:3000/api/categories/MLB-CATEGORY-ID/attributes`.
+6. Consulte `http://localhost:3000/api/me` e liste as categorias em `http://localhost:3000/api/sites/MLB/categories`.
+7. Após escolher uma categoria, consulte seus atributos em `http://localhost:3000/api/categories/MLB-CATEGORY-ID/attributes`.
 
 O callback valida `state`, troca o código por tokens e guarda a resposta cifrada em `data/tokens.enc`. Renovações substituem e persistem o novo refresh token. A chave e o arquivo de tokens não devem ser compartilhados; ambos estão excluídos do Git.
 

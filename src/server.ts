@@ -95,6 +95,13 @@ function readRequestUrl(request: IncomingMessage): URL {
   return new URL(request.url ?? "/", `http://localhost:${port}`);
 }
 
+async function sendApiResponse(response: ServerResponse, result: Response): Promise<void> {
+  response.writeHead(result.status, {
+    "content-type": result.headers.get("content-type") ?? "application/json; charset=utf-8",
+  });
+  response.end(await result.text());
+}
+
 async function exchangeToken(body: URLSearchParams): Promise<TokenSet> {
   const response = await fetch(`${apiBaseUrl}/oauth/token`, {
     method: "POST",
@@ -223,23 +230,26 @@ async function handleRequest(request: IncomingMessage, response: ServerResponse)
       }),
     );
     await saveTokens(tokens);
-    sendText(response, 200, "Mercado Livre connected. Try /api/me and /api/categories/MLB attributes.");
+    sendText(response, 200, "Mercado Livre connected. Try /api/me and /api/sites/MLB/categories.");
     return;
   }
 
   if (request.method === "GET" && url.pathname === "/api/me") {
-    const result = await apiGet("/users/me");
-    response.writeHead(result.status, { "content-type": "application/json; charset=utf-8" });
-    response.end(await result.text());
+    await sendApiResponse(response, await apiGet("/users/me"));
+    return;
+  }
+
+  const siteCategoriesMatch = url.pathname.match(/^\/api\/sites\/([A-Z]{3})\/categories$/);
+  if (request.method === "GET" && siteCategoriesMatch) {
+    const siteId = siteCategoriesMatch[1];
+    await sendApiResponse(response, await apiGet(`/sites/${siteId}/categories`));
     return;
   }
 
   const categoryMatch = url.pathname.match(/^\/api\/categories\/([^/]+)\/attributes$/);
   if (request.method === "GET" && categoryMatch) {
     const categoryId = encodeURIComponent(categoryMatch[1]);
-    const result = await apiGet(`/categories/${categoryId}/attributes`);
-    response.writeHead(result.status, { "content-type": "application/json; charset=utf-8" });
-    response.end(await result.text());
+    await sendApiResponse(response, await apiGet(`/categories/${categoryId}/attributes`));
     return;
   }
 
