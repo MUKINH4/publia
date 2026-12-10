@@ -17,7 +17,7 @@ Abra `http://localhost:3000`. Para validar a versão de produção, rode `npm.cm
 
 > Publia é uma aplicação independente em desenvolvimento para ajudar pequenos vendedores a preparar anúncios no Mercado Livre. Organiza fotos e dados do produto, sinaliza informações que precisam de confirmação e sugere textos com IA. O vendedor revisa as informações e aprova cada publicação. O projeto também prevê uma estimativa de margem baseada nos dados informados pelo usuário.
 
-O endereço do site no DevCenter precisa ser uma URL pública depois que a landing page for hospedada. Ele é diferente da URI de redirecionamento OAuth (`ML_REDIRECT_URI`), que no protótipo continua local. Antes de disponibilizar o app publicamente, definir também o domínio, canal de suporte e políticas de privacidade/uso.
+Use `https://publia-eight.vercel.app/` como endereço do site no DevCenter. Essa URL é diferente da URI de redirecionamento OAuth (`ML_REDIRECT_URI`), que no protótipo continua local em `http://localhost:3000/auth/callback`. Antes de disponibilizar a integração publicamente, definir também canal de suporte e políticas de privacidade/uso.
 
 ## Requisitos
 
